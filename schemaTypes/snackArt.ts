@@ -37,12 +37,16 @@ export const snackArt = defineType({
       title: 'Default correct answer response',
       type: 'string',
       description: 'Use {answer} where the correct answer goes',
+      hidden: ({document}) =>
+        document?.defaultFor == 'wordOfTheDay' || document?.defaultFor == 'info',
     }),
     defineField({
       name: 'incorrectAnswerResponse',
       title: 'Default incorrect answer response',
       type: 'string',
       description: 'Use {answer} where the correct answer goes',
+      hidden: ({document}) =>
+        document?.defaultFor == 'wordOfTheDay' || document?.defaultFor == 'info',
     }),
   ],
   preview: {
