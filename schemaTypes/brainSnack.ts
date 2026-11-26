@@ -3,6 +3,7 @@ import {defineField, defineType} from 'sanity'
 const snackTypeLabels: Record<string, string> = {
   trueFalse: 'True/False',
   multipleChoice: 'Multiple Choice',
+  fillInTheBlank: 'Fill in the Blank',
   wordOfTheDay: 'Word of the Day',
   info: 'Info',
 }
@@ -39,6 +40,7 @@ export const brainSnack = defineType({
         list: [
           {title: 'True/False', value: 'trueFalse'},
           {title: 'Multiple Choice', value: 'multipleChoice'},
+          {title: 'Fill in the Blank', value: 'fillInTheBlank'},
           {title: 'Word of the Day', value: 'wordOfTheDay'},
           {title: 'Info', value: 'info'},
         ],
@@ -119,12 +121,17 @@ export const brainSnack = defineType({
         },
       ],
       group: 'question',
-      hidden: ({document}) => document?.snackType != 'multipleChoice',
+      hidden: ({document}) =>
+        document?.snackType != 'multipleChoice' && document?.snackType != 'fillInTheBlank',
       validation: (Rule) =>
         Rule.custom<{isCorrect?: boolean}[]>((value, context) => {
-          if (context.document?.snackType !== 'multipleChoice') return true
+          if (
+            context.document?.snackType !== 'multipleChoice' &&
+            context.document?.snackType !== 'fillInTheBlank'
+          )
+            return true
           if (!value || value.length < 3 || value.length > 5)
-            return 'Multiple choice needs 3 to 5 answers.'
+            return 'Multiple choice and Fill in the Blank needs 3 to 5 answers.'
           const count = value.filter((answer) => answer?.isCorrect === true).length
           if (count !== 1) return 'one answer must be correct.'
           return true

@@ -26,6 +26,7 @@ export const snackArt = defineType({
         list: [
           {title: 'True/False', value: 'trueFalse'},
           {title: 'Multiple Choice', value: 'multipleChoice'},
+          {title: 'Fill in the Blank', value: 'fillInTheBlank'},
           {title: 'Word of the Day', value: 'wordOfTheDay'},
           {title: 'Info', value: 'info'},
         ],
