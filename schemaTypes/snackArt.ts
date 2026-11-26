@@ -26,6 +26,7 @@ export const snackArt = defineType({
         list: [
           {title: 'True/False', value: 'trueFalse'},
           {title: 'Multiple Choice', value: 'multipleChoice'},
+          {title: 'Fill in the Blank', value: 'fillInTheBlank'},
           {title: 'Word of the Day', value: 'wordOfTheDay'},
           {title: 'Info', value: 'info'},
         ],
@@ -36,12 +37,16 @@ export const snackArt = defineType({
       title: 'Default correct answer response',
       type: 'string',
       description: 'Use {answer} where the correct answer goes',
+      hidden: ({document}) =>
+        document?.defaultFor == 'wordOfTheDay' || document?.defaultFor == 'info',
     }),
     defineField({
       name: 'incorrectAnswerResponse',
       title: 'Default incorrect answer response',
       type: 'string',
       description: 'Use {answer} where the correct answer goes',
+      hidden: ({document}) =>
+        document?.defaultFor == 'wordOfTheDay' || document?.defaultFor == 'info',
     }),
   ],
   preview: {
