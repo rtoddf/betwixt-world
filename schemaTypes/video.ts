@@ -28,9 +28,6 @@ export const video = defineType({
       title: 'Resident',
       type: 'reference',
       to: {type: 'resident'},
-      options: {
-        filter: '!defined(residentType) || residentType == "resident"',
-      },
     }),
     defineField({
       name: 'url',
