@@ -265,6 +265,15 @@ export const resident = defineType({
       fieldset: 'audioPage',
     }),
     defineField({
+      name: 'voiceAudioCaptions',
+      title: 'Resident Page Audio Captions',
+      type: 'file',
+      options: {accept: '.vtt'},
+      group: 'audio',
+      fieldset: 'audioPage',
+    }),
+
+    defineField({
       name: 'voiceFileCard',
       title: 'File for Resident Card',
       type: 'file',
@@ -278,6 +287,54 @@ export const resident = defineType({
       group: 'audio',
       fieldset: 'audioCard',
     }),
+    defineField({
+      name: 'voiceScriptCardCaptions',
+      title: 'Resident Card Audio Captions',
+      type: 'file',
+      options: {accept: '.vtt'},
+      group: 'audio',
+      fieldset: 'audioCard',
+    }),
+
+    defineField({
+      name: 'secondaryLanguage',
+      title: 'Secondary Language',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Spanish', value: 'es'},
+          {title: 'Italian', value: 'it'},
+        ],
+      },
+      group: 'audio',
+      fieldset: 'audioCard',
+    }),
+    defineField({
+      name: 'voiceFileCardLanguage',
+      title: 'File for Resident Card - secondary',
+      type: 'file',
+      group: 'audio',
+      fieldset: 'audioCard',
+      hidden: ({document}) => document?.secondaryLanguage == undefined,
+    }),
+    defineField({
+      name: 'voiceScriptCardLanguage',
+      title: 'Script for Resident Card - secondary',
+      type: 'text',
+      group: 'audio',
+      fieldset: 'audioCard',
+      hidden: ({document}) => document?.secondaryLanguage == undefined,
+    }),
+    defineField({
+      name: 'voiceScriptCardCaptionsLanguage',
+      title: 'Resident Card Audio Captions - secondary',
+      type: 'file',
+      options: {accept: '.vtt'},
+      group: 'audio',
+      fieldset: 'audioCard',
+      hidden: ({document}) => document?.secondaryLanguage == undefined,
+    }),
+
     defineField({
       name: 'voiceFileInstagram',
       title: 'File for Resident Instagram',
