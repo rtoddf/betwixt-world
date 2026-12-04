@@ -14,8 +14,9 @@ export const resident = defineType({
     {name: 'sales', title: 'Sales, Social & Meta'},
   ],
   fieldsets: [
-    {name: 'audioPage', title: 'Resident Page', options: {collapsible: true, collapsed: false}},
+    {name: 'audioPage', title: 'Resident Page', options: {collapsible: true, collapsed: true}},
     {name: 'audioCard', title: 'Resident Card', options: {collapsible: true, collapsed: true}},
+    {name: 'brainSnacks', title: 'Brain Snacks', options: {collapsible: true, collapsed: true}},
     {
       name: 'audioInstagram',
       title: 'Resident Instagram',
@@ -336,6 +337,37 @@ export const resident = defineType({
     }),
 
     defineField({
+      name: 'voiceFileBrainSnackCorrect',
+      title: 'File for Brain Snack Correct',
+      type: 'file',
+      group: 'audio',
+      fieldset: 'brainSnacks',
+    }),
+    defineField({
+      name: 'textBrainSnackCorrect',
+      title: 'Text for Brain Snack Correct',
+      type: 'array',
+      of: [{type: 'block'}],
+      group: 'audio',
+      fieldset: 'brainSnacks',
+    }),
+    defineField({
+      name: 'voiceFileBrainSnackIncorrect',
+      title: 'File for Brain Snack Incorrect',
+      type: 'file',
+      group: 'audio',
+      fieldset: 'brainSnacks',
+    }),
+    defineField({
+      name: 'textBrainSnackIncorrect',
+      title: 'Text for Brain Snack Incorrect',
+      type: 'array',
+      of: [{type: 'block'}],
+      group: 'audio',
+      fieldset: 'brainSnacks',
+    }),
+
+    defineField({
       name: 'voiceFileInstagram',
       title: 'File for Resident Instagram',
       type: 'file',
@@ -349,6 +381,7 @@ export const resident = defineType({
       group: 'audio',
       fieldset: 'audioInstagram',
     }),
+
     defineField({
       name: 'voiceId',
       title: 'Id For Voice',
