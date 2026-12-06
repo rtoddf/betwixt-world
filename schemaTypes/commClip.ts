@@ -70,6 +70,13 @@ export const commClip = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'audioCaptions',
+      title: 'Comm Audio Captions',
+      type: 'file',
+      options: {accept: '.vtt'},
+      group: 'audio',
+    }),
+    defineField({
       name: 'script',
       title: 'Script',
       type: 'array',
@@ -77,4 +84,19 @@ export const commClip = defineType({
       group: 'audio',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      name: 'resident.name',
+      media: 'resident.stamp',
+    },
+    prepare({title, name, media}) {
+      const resName = name ? name : ''
+      return {
+        title,
+        subtitle: resName,
+        media,
+      }
+    },
+  },
 })

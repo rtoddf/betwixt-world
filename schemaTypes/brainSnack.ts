@@ -215,16 +215,18 @@ export const brainSnack = defineType({
       // select is also an object
       title: 'title',
       name: 'resident.name',
+      media: 'resident.stamp',
       snackType: 'snackType',
     },
-    prepare({title, name, snackType}) {
+    prepare({title, name, media, snackType}) {
       // destructure your select keys
       const resName = name ? name : ''
       const snackTypeName = snackType ? snackTypeLabels[snackType] : ''
 
       return {
-        title: title,
+        title,
         subtitle: resName + ' · ' + snackTypeName,
+        media,
       }
     },
   },
