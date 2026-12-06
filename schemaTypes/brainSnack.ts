@@ -32,6 +32,37 @@ export const brainSnack = defineType({
       group: 'content',
     }),
     defineField({
+      name: 'subjects',
+      title: 'Subjects',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'snackSubject'}]}],
+      validation: (Rule) => Rule.unique(),
+      group: 'content',
+    }),
+    defineField({
+      name: 'snackDiff',
+      title: 'Snack Difficulty',
+      type: 'string',
+      options: {
+        layout: 'radio',
+        list: [
+          {title: 'Easy', value: 'easy'},
+          {title: 'Medium', value: 'medium'},
+          {title: 'Difficult', value: 'difficult'},
+          {title: 'Advanced', value: 'advanced'},
+        ],
+      },
+      group: 'content',
+    }),
+    defineField({
+      name: 'resident',
+      title: 'Resident',
+      type: 'reference',
+      to: {type: 'resident'},
+      validation: (Rule) => Rule.required(),
+      group: 'content',
+    }),
+    defineField({
       name: 'snackType',
       title: 'Snack Type',
       type: 'string',
@@ -173,14 +204,6 @@ export const brainSnack = defineType({
           if (!value || value.length === 0) return 'Info and Word of the Day snacks need a body'
           return true
         }),
-    }),
-    defineField({
-      name: 'resident',
-      title: 'Resident',
-      type: 'reference',
-      to: {type: 'resident'},
-      validation: (Rule) => Rule.required(),
-      group: 'content',
     }),
     defineField({
       name: 'moreInfo',
