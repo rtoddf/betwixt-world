@@ -437,10 +437,11 @@ export const resident = defineType({
     select: {
       // select is also an object
       name: 'name', // your key: 'field path'
+      media: 'stamp',
       type: 'residentType',
       hostName: 'residentHost.name', // dot path follows the reference to the host's name
     },
-    prepare({name, type, hostName}) {
+    prepare({name, media, type, hostName}) {
       // destructure your select keys
       // build the subtitle from the type
       const subtitle =
@@ -453,6 +454,7 @@ export const resident = defineType({
       return {
         title: name,
         subtitle, // shorthand for subtitle: subtitle
+        media,
       }
     },
   },

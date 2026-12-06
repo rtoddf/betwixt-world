@@ -10,6 +10,8 @@ import {resident} from './residents'
 import {page} from './page'
 import {hoodMap} from './hoodMap'
 import {notFound} from './notFound'
+import {snackSubject} from './snackSubject'
+import {club} from './club'
 
 export const schemaTypes = [
   world,
@@ -19,9 +21,11 @@ export const schemaTypes = [
   commClip,
   video,
   snackArt,
+  snackSubject,
   brainSnack,
   neighborhood,
   resident,
+  club,
   page,
   hoodMap,
 ]

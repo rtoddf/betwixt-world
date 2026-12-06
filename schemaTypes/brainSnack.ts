@@ -32,6 +32,37 @@ export const brainSnack = defineType({
       group: 'content',
     }),
     defineField({
+      name: 'subjects',
+      title: 'Subjects',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'snackSubject'}]}],
+      validation: (Rule) => Rule.unique(),
+      group: 'content',
+    }),
+    defineField({
+      name: 'snackDiff',
+      title: 'Snack Difficulty',
+      type: 'string',
+      options: {
+        layout: 'radio',
+        list: [
+          {title: 'Easy', value: 'easy'},
+          {title: 'Medium', value: 'medium'},
+          {title: 'Difficult', value: 'difficult'},
+          {title: 'Advanced', value: 'advanced'},
+        ],
+      },
+      group: 'content',
+    }),
+    defineField({
+      name: 'resident',
+      title: 'Resident',
+      type: 'reference',
+      to: {type: 'resident'},
+      validation: (Rule) => Rule.required(),
+      group: 'content',
+    }),
+    defineField({
       name: 'snackType',
       title: 'Snack Type',
       type: 'string',
@@ -175,14 +206,6 @@ export const brainSnack = defineType({
         }),
     }),
     defineField({
-      name: 'resident',
-      title: 'Resident',
-      type: 'reference',
-      to: {type: 'resident'},
-      validation: (Rule) => Rule.required(),
-      group: 'content',
-    }),
-    defineField({
       name: 'moreInfo',
       title: 'More Info',
       type: 'object',
@@ -215,16 +238,18 @@ export const brainSnack = defineType({
       // select is also an object
       title: 'title',
       name: 'resident.name',
+      media: 'resident.stamp',
       snackType: 'snackType',
     },
-    prepare({title, name, snackType}) {
+    prepare({title, name, media, snackType}) {
       // destructure your select keys
       const resName = name ? name : ''
       const snackTypeName = snackType ? snackTypeLabels[snackType] : ''
 
       return {
-        title: title,
+        title,
         subtitle: resName + ' · ' + snackTypeName,
+        media,
       }
     },
   },

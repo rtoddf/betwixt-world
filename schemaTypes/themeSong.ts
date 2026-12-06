@@ -100,4 +100,19 @@ export const themeSong = defineType({
       group: 'prompts',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      name: 'resident.name',
+      media: 'resident.stamp',
+    },
+    prepare({title, name, media}) {
+      const resName = name ? name : ''
+      return {
+        title,
+        subtitle: resName,
+        media,
+      }
+    },
+  },
 })
