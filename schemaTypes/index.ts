@@ -11,6 +11,7 @@ import {page} from './page'
 import {hoodMap} from './hoodMap'
 import {notFound} from './notFound'
 import {snackSubject} from './snackSubject'
+import {club} from './club'
 
 export const schemaTypes = [
   world,
@@ -24,6 +25,7 @@ export const schemaTypes = [
   brainSnack,
   neighborhood,
   resident,
+  club,
   page,
   hoodMap,
 ]
