@@ -80,12 +80,13 @@ export const neighborhood = defineType({
       type: 'date',
       group: 'content',
     }),
-    // defineField({
-    //   name: 'active',
-    //   title: 'Active',
-    //   type: 'boolean',
-    //   group: 'content',
-    // }),
+    defineField({
+      name: 'heroPosition',
+      title: 'Hero Position',
+      type: 'number',
+      description: 'Slot on the homepage hero; empty = default',
+      group: 'content',
+    }),
     defineField({
       name: 'image',
       title: 'Image',

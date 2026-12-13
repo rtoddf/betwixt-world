@@ -242,6 +242,32 @@ export const slotsField = defineField({
             },
             {
               type: 'object',
+              name: 'hero',
+              title: 'Hero',
+              preview: {
+                select: {title: 'skin'},
+                prepare({title}) {
+                  return {title: title || 'Hero'}
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'skin',
+                  title: 'Skin',
+                  type: 'string',
+                  options: {
+                    list: [
+                      {title: 'Board', value: 'board'},
+                      {title: 'Fridge', value: 'fridge'},
+                      {title: 'Locker', value: 'locker'},
+                    ],
+                  },
+                  initialValue: 'board',
+                }),
+              ],
+            },
+            {
+              type: 'object',
               name: 'hoodsMap',
               title: 'Hoods Map',
               preview: {
