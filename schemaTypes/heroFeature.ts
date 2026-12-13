@@ -41,7 +41,7 @@ export const heroFeature = defineType({
     defineField({
       name: 'imagePng',
       title: 'PNG Image',
-      type: 'imagePng',
+      type: 'image',
       options: {
         hotspot: true,
       },
@@ -62,7 +62,6 @@ export const heroFeature = defineType({
   preview: {
     select: {
       title: 'name',
-      media: 'image',
     },
   },
 })
