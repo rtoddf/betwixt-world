@@ -260,7 +260,7 @@ export const slotsField = defineField({
                 defineField({
                   name: 'lead',
                   title: 'Lead',
-                  type: 'text',
+                  type: 'string',
                   initialValue: 'Betwixt is an imaginary world where everyone has a place.',
                 }),
                 defineField({
