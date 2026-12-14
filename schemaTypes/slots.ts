@@ -252,6 +252,31 @@ export const slotsField = defineField({
               },
               fields: [
                 defineField({
+                  name: 'headline',
+                  title: 'Headline',
+                  type: 'string',
+                  initialValue: 'Welcome!',
+                }),
+                defineField({
+                  name: 'lead',
+                  title: 'Lead',
+                  type: 'string',
+                  initialValue: 'Betwixt is an imaginary world where everyone has a place.',
+                }),
+                defineField({
+                  name: 'body',
+                  title: 'Body',
+                  type: 'text',
+                  initialValue:
+                    'Its residents are every nationality, race, religion, gender, and orientation. There are no villains, just characters doing what they were put there to do.',
+                }),
+                defineField({
+                  name: 'handoffResident',
+                  title: 'Handoff resident line',
+                  type: 'string',
+                  initialValue: 'Come meet the newest neighbor.',
+                }),
+                defineField({
                   name: 'skin',
                   title: 'Skin',
                   type: 'string',
