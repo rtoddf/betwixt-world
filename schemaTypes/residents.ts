@@ -377,6 +377,7 @@ export const resident = defineType({
       name: 'voiceFileBrainSnackIncorrect',
       title: 'File for Brain Snack Incorrect',
       type: 'file',
+      options: {accept: '.mp3'},
       group: 'audio',
       fieldset: 'brainSnacks',
     }),
