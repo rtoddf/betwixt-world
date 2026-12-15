@@ -12,6 +12,18 @@ export const neighborhood = defineType({
     {name: 'shop', title: 'Shop'},
     {name: 'slots', title: 'Slots'},
   ],
+  fieldsets: [
+    {name: 'audioPage', title: 'Resident Page', options: {collapsible: true, collapsed: true}},
+    {name: 'audioCard', title: 'Resident Card', options: {collapsible: true, collapsed: true}},
+    {name: 'brainSnacks', title: 'Brain Snacks', options: {collapsible: true, collapsed: true}},
+    {name: 'hero', title: 'Hero', options: {collapsible: true, collapsed: true}},
+    {
+      name: 'audioInstagram',
+      title: 'Resident Instagram',
+      options: {collapsible: true, collapsed: true},
+    },
+    {name: 'audioExtras', title: 'Resident Extras', options: {collapsible: true, collapsed: true}},
+  ],
   fields: [
     defineField({
       name: 'name',
@@ -86,6 +98,22 @@ export const neighborhood = defineType({
       type: 'number',
       description: 'Slot on the homepage hero; empty = default',
       group: 'content',
+    }),
+    defineField({
+      name: 'voiceFileHero',
+      title: 'File for Hero',
+      type: 'file',
+      options: {accept: '.mp3'},
+      group: 'media',
+      fieldset: 'hero',
+    }),
+    defineField({
+      name: 'voiceFileHeroCaptions',
+      title: 'Hero Audio Captions',
+      type: 'file',
+      options: {accept: '.vtt'},
+      group: 'media',
+      fieldset: 'hero',
     }),
     defineField({
       name: 'image',
