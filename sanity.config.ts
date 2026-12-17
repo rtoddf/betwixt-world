@@ -58,6 +58,36 @@ const sharedTemplates = (prev: Template[]) => [
     value: {residentType: 'visitor'}, // fields to pre-fill
   },
   // Visitor: same shape, swap the words
+  {
+    id: 'snack-trueFalse', // unique id, used again later in structure.ts
+    title: 'New True/False', // button text
+    schemaType: 'brainSnack', // which doc type it creates
+    value: {snackType: 'trueFalse'}, // fields to pre-fill
+  },
+  {
+    id: 'snack-multipleChoice',
+    title: 'New Multiple Choice',
+    schemaType: 'brainSnack',
+    value: {snackType: 'multipleChoice'},
+  },
+  {
+    id: 'snack-fillInTheBlank',
+    title: 'New Fill in the Blank',
+    schemaType: 'brainSnack',
+    value: {snackType: 'fillInTheBlank'},
+  },
+  {
+    id: 'snack-wordOfTheDay',
+    title: 'New Word of the Day',
+    schemaType: 'brainSnack',
+    value: {snackType: 'wordOfTheDay'},
+  },
+  {
+    id: 'snack-info',
+    title: 'New Info',
+    schemaType: 'brainSnack',
+    value: {snackType: 'info'},
+  },
 ]
 
 export default defineConfig([
