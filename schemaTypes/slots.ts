@@ -94,6 +94,31 @@ export const slotsField = defineField({
             },
             {
               type: 'object',
+              name: 'popQuiz',
+              title: 'Pop Quiz - Brain Snacks',
+              preview: {
+                select: {title: 'title'},
+                prepare({title}) {
+                  return {title: title || 'Pop Quiz - Brain Snacks'}
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'headline',
+                  title: 'Headline',
+                  type: 'string',
+                }),
+                defineField({
+                  name: 'quiz',
+                  title: 'Quiz',
+                  type: 'reference',
+                  to: [{type: 'popQuiz'}],
+                  validation: (Rule) => Rule.required(),
+                }),
+              ],
+            },
+            {
+              type: 'object',
               name: 'cardGrid',
               title: 'Card Grid',
               preview: {

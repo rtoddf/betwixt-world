@@ -5,12 +5,13 @@ import {commClip} from './commClip'
 import {video} from './video'
 import {snackArt} from './snackArt'
 import {brainSnack} from './brainSnack'
+import {snackSubject} from './snackSubject'
+import {popQuiz} from './popQuiz'
 import {neighborhood} from './hoods'
 import {resident} from './residents'
 import {page} from './page'
 import {hoodMap} from './hoodMap'
 import {notFound} from './notFound'
-import {snackSubject} from './snackSubject'
 import {club} from './club'
 import {heroFeature} from './heroFeature'
 
@@ -24,6 +25,7 @@ export const schemaTypes = [
   snackArt,
   snackSubject,
   brainSnack,
+  popQuiz,
   neighborhood,
   resident,
   club,
