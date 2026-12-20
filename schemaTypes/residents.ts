@@ -9,8 +9,8 @@ export const resident = defineType({
     {name: 'content', title: 'Content', default: true},
     {name: 'copy', title: 'Copy'},
     {name: 'images', title: 'Images & Colors'},
-    {name: 'slots', title: 'Slots'},
     {name: 'audio', title: 'Audio'},
+    {name: 'slots', title: 'Slots'},
     {name: 'sales', title: 'Sales, Social & Meta'},
   ],
   fieldsets: [
@@ -194,6 +194,7 @@ export const resident = defineType({
       name: 'stamp',
       title: 'Stamp',
       type: 'image',
+      options: {accept: '.svg'},
       group: 'images',
     }),
     defineField({
@@ -201,6 +202,7 @@ export const resident = defineType({
       title: 'SVG Image',
       type: 'image',
       options: {
+        accept: '.svg',
         hotspot: true,
       },
       group: 'images',
@@ -210,6 +212,7 @@ export const resident = defineType({
       title: 'Inactive SVG Image',
       type: 'image',
       options: {
+        accept: '.svg',
         hotspot: true,
       },
       group: 'images',
@@ -219,6 +222,7 @@ export const resident = defineType({
       title: 'SVG Image - No Background',
       type: 'image',
       options: {
+        accept: '.svg',
         hotspot: true,
       },
       group: 'images',
@@ -228,6 +232,7 @@ export const resident = defineType({
       title: 'PNG Image',
       type: 'image',
       options: {
+        accept: '.png',
         hotspot: true,
       },
       group: 'images',
@@ -238,6 +243,7 @@ export const resident = defineType({
       title: 'Inactive PNG Image',
       type: 'image',
       options: {
+        accept: '.png',
         hotspot: true,
       },
       group: 'images',
@@ -248,6 +254,7 @@ export const resident = defineType({
       title: 'TetherComm Image',
       type: 'image',
       options: {
+        accept: '.svg',
         hotspot: true,
       },
       group: 'images',
