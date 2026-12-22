@@ -7,6 +7,7 @@ async function countMatches(context: ValidationContext) {
   const doc = context.document as {
     subjects?: {_ref: string}[]
     difficulties?: string[]
+    residents?: {_ref: string}[]
   }
 
   // A client that can query from inside Studio
@@ -15,6 +16,7 @@ async function countMatches(context: ValidationContext) {
   // Turn the subject references into a plain list of ids
   const subjects = (doc.subjects ?? []).map((s) => s._ref)
   const difficulties = doc.difficulties ?? []
+  const residents = (doc.residents ?? []).map((r) => r._ref)
 
   return client.fetch<number>(
     `count(*[
@@ -24,8 +26,9 @@ async function countMatches(context: ValidationContext) {
       && snackType in ["trueFalse", "multipleChoice", "fillInTheBlank"]
       && (count($subjects) == 0 || count(subjects[@._ref in $subjects]) > 0)
       && (count($difficulties) == 0 || snackDiff in $difficulties)
+      && (count($residents) == 0 || resident._ref in $residents)
     ])`,
-    {subjects, difficulties},
+    {subjects, difficulties, residents},
   )
 }
 
@@ -76,6 +79,14 @@ export const popQuiz = defineType({
       description: "If a subject isn't chosen, questions will be all subjects.",
       type: 'array',
       of: [{type: 'reference', to: [{type: 'snackSubject'}]}],
+      validation: (Rule) => Rule.max(3),
+    }),
+    defineField({
+      name: 'residents',
+      title: 'Residents',
+      description: 'If no residents are chosen, questions will be from all residents.',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'resident'}]}],
       validation: (Rule) => Rule.max(3),
     }),
     defineField({
