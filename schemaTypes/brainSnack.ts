@@ -15,6 +15,7 @@ export const brainSnack = defineType({
   groups: [
     {name: 'content', title: 'Content', default: true},
     {name: 'question', title: 'Question Stuff'},
+    {name: 'facts', title: 'Facts & Explanation'},
     {name: 'more', title: 'More stuff if needed'},
   ],
   fields: [
@@ -169,10 +170,28 @@ export const brainSnack = defineType({
         }),
     }),
     defineField({
+      name: 'funFactAudio',
+      title: 'Fun Fact Audio',
+      type: 'file',
+      options: {accept: '.mp3'},
+      group: 'facts',
+      hidden: ({document}) =>
+        document?.snackType == 'info' || document?.snackType == 'wordOfTheDay',
+    }),
+    defineField({
+      name: 'funFact',
+      title: 'Fun Fact',
+      type: 'text',
+      group: 'facts',
+      hidden: ({document}) =>
+        document?.snackType == 'info' || document?.snackType == 'wordOfTheDay',
+      validation: (Rule) => Rule.max(200).warning('Please keep facts short.'),
+    }),
+    defineField({
       name: 'explanation',
       title: 'Explanation of the answer',
       type: 'text',
-      group: 'question',
+      group: 'facts',
       hidden: ({document}) =>
         document?.snackType == 'info' || document?.snackType == 'wordOfTheDay',
       validation: (Rule) =>
