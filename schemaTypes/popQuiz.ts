@@ -87,7 +87,7 @@ export const popQuiz = defineType({
       description: 'If no residents are chosen, questions will be from all residents.',
       type: 'array',
       of: [{type: 'reference', to: [{type: 'resident'}]}],
-      validation: (Rule) => Rule.max(3),
+      validation: (Rule) => Rule.max(5),
     }),
     defineField({
       name: 'host',
