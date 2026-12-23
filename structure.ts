@@ -43,6 +43,10 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
         .title('Hood Map')
         .id('hoodMap')
         .child(S.document().schemaType('hoodMap').documentId('hoodMap')),
+      S.listItem()
+        .title('Site Nav')
+        .id('siteNav')
+        .child(S.document().schemaType('siteNav').documentId('siteNav')),
       S.divider(),
 
       S.listItem()
@@ -182,6 +186,7 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
           item.getId() !== 'world' &&
           item.getId() !== 'notFound' &&
           item.getId() !== 'hoodMap' &&
+          item.getId() !== 'siteNav' &&
           item.getId() !== 'brainSnack',
       ),
     ])
