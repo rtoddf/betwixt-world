@@ -27,6 +27,15 @@ const snackCountsQuery = `{
   }
 }`
 
+// One resident's Brain Snacks, published or not (used by Brain Snacks → By Resident)
+const snacksForResident = (S: StructureBuilder) => (residentId: string) =>
+  S.documentList()
+    .title('Brain Snacks')
+    // resident is a single ref, so a plain == works
+    .filter('_type == "brainSnack" && resident._ref == $residentId')
+    .params({residentId})
+    .schemaType('brainSnack')
+
 export const structure = (S: StructureBuilder, context: StructureResolverContext) =>
   S.list()
     .title('Content')
@@ -177,17 +186,38 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
                         .title('By Resident')
                         .id('byResident')
                         .child(
-                          // Lists every resident; clicking one passes its id below
-                          S.documentTypeList('resident')
-                            .title('Residents')
-                            .child((residentId) =>
-                              S.documentList()
-                                .title('Brain Snacks')
-                                // resident is a single ref, so a plain == works
-                                .filter('_type == "brainSnack" && resident._ref == $residentId')
-                                .params({residentId})
-                                .schemaType('brainSnack'),
-                            ),
+                          // Split residents by their own `date` gate (same rule as the site),
+                          // then clicking a resident lists all of their snacks, published or not
+                          S.list()
+                            .title('By Resident')
+                            .items([
+                              S.listItem()
+                                .title('Published')
+                                .id('snackResidentsPublished')
+                                .child(() =>
+                                  S.documentList()
+                                    .title('Published')
+                                    .filter(
+                                      '_type == "resident" && defined(date) && date <= $today',
+                                    )
+                                    .params({today: new Date().toISOString().split('T')[0]})
+                                    .schemaType('resident')
+                                    .child(snacksForResident(S)),
+                                ),
+                              S.listItem()
+                                .title('Unpublished')
+                                .id('snackResidentsUnpublished')
+                                .child(() =>
+                                  S.documentList()
+                                    .title('Unpublished')
+                                    .filter(
+                                      '_type == "resident" && (!defined(date) || date > $today)',
+                                    )
+                                    .params({today: new Date().toISOString().split('T')[0]})
+                                    .schemaType('resident')
+                                    .child(snacksForResident(S)),
+                                ),
+                            ]),
                         ),
                       S.divider(),
                       S.listItem()
