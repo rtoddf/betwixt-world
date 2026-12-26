@@ -17,11 +17,6 @@ export const resident = defineType({
     {name: 'audioCard', title: 'Resident Card', options: {collapsible: true, collapsed: true}},
     {name: 'brainSnacks', title: 'Brain Snacks', options: {collapsible: true, collapsed: true}},
     {name: 'hero', title: 'Hero', options: {collapsible: true, collapsed: true}},
-    {
-      name: 'audioInstagram',
-      title: 'Resident Instagram',
-      options: {collapsible: true, collapsed: true},
-    },
     {name: 'audioExtras', title: 'Resident Extras', options: {collapsible: true, collapsed: true}},
   ],
   fields: [
@@ -176,16 +171,6 @@ export const resident = defineType({
       // internationalizedArrayText, not ...String, because miniBio was a
       // multi-line 'text' field, not a single-line 'string'.
       type: 'internationalizedArrayText',
-      group: 'copy',
-    }),
-    defineField({
-      name: 'shortBio',
-      title: 'Concept Copy',
-      // internationalizedArrayBlockContent matches the 'blockContent' shape
-      // registered in sanity.config.ts. No 'of' here — the plugin-generated
-      // type already fully defines the field, unlike the plain array type
-      // this replaced.
-      type: 'internationalizedArrayBlockContent',
       group: 'copy',
     }),
     defineField({
@@ -403,22 +388,6 @@ export const resident = defineType({
     }),
 
     defineField({
-      name: 'voiceFileInstagram',
-      title: 'File for Resident Instagram',
-      type: 'file',
-      options: {accept: '.mp3'},
-      group: 'audio',
-      fieldset: 'audioInstagram',
-    }),
-    defineField({
-      name: 'voiceScriptInstagram',
-      title: 'Script for Resident Instagram',
-      type: 'text',
-      group: 'audio',
-      fieldset: 'audioInstagram',
-    }),
-
-    defineField({
       name: 'voiceId',
       title: 'Id For Voice',
       type: 'string',
@@ -429,6 +398,14 @@ export const resident = defineType({
       name: 'voicePrompt',
       title: 'Prompt For Voice',
       type: 'text',
+      group: 'audio',
+      fieldset: 'audioExtras',
+    }),
+    defineField({
+      name: 'audioSample',
+      title: 'Audio Sample',
+      type: 'file',
+      options: {accept: '.mp3'},
       group: 'audio',
       fieldset: 'audioExtras',
     }),
