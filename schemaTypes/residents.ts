@@ -11,18 +11,12 @@ export const resident = defineType({
     {name: 'images', title: 'Images & Colors'},
     {name: 'audio', title: 'Audio'},
     {name: 'slots', title: 'Slots'},
-    {name: 'sales', title: 'Sales, Social & Meta'},
   ],
   fieldsets: [
     {name: 'audioPage', title: 'Resident Page', options: {collapsible: true, collapsed: true}},
     {name: 'audioCard', title: 'Resident Card', options: {collapsible: true, collapsed: true}},
     {name: 'brainSnacks', title: 'Brain Snacks', options: {collapsible: true, collapsed: true}},
     {name: 'hero', title: 'Hero', options: {collapsible: true, collapsed: true}},
-    {
-      name: 'audioInstagram',
-      title: 'Resident Instagram',
-      options: {collapsible: true, collapsed: true},
-    },
     {name: 'audioExtras', title: 'Resident Extras', options: {collapsible: true, collapsed: true}},
   ],
   fields: [
@@ -156,6 +150,12 @@ export const resident = defineType({
       group: 'copy',
     }),
     defineField({
+      name: 'shareText',
+      title: 'Share Text',
+      type: 'internationalizedArrayString',
+      group: 'copy',
+    }),
+    defineField({
       name: 'etymology',
       title: 'Etymology Copy',
       // internationalizedArrayBlockContent matches the 'blockContent' shape
@@ -171,16 +171,6 @@ export const resident = defineType({
       // internationalizedArrayText, not ...String, because miniBio was a
       // multi-line 'text' field, not a single-line 'string'.
       type: 'internationalizedArrayText',
-      group: 'copy',
-    }),
-    defineField({
-      name: 'shortBio',
-      title: 'Concept Copy',
-      // internationalizedArrayBlockContent matches the 'blockContent' shape
-      // registered in sanity.config.ts. No 'of' here — the plugin-generated
-      // type already fully defines the field, unlike the plain array type
-      // this replaced.
-      type: 'internationalizedArrayBlockContent',
       group: 'copy',
     }),
     defineField({
@@ -398,22 +388,6 @@ export const resident = defineType({
     }),
 
     defineField({
-      name: 'voiceFileInstagram',
-      title: 'File for Resident Instagram',
-      type: 'file',
-      options: {accept: '.mp3'},
-      group: 'audio',
-      fieldset: 'audioInstagram',
-    }),
-    defineField({
-      name: 'voiceScriptInstagram',
-      title: 'Script for Resident Instagram',
-      type: 'text',
-      group: 'audio',
-      fieldset: 'audioInstagram',
-    }),
-
-    defineField({
       name: 'voiceId',
       title: 'Id For Voice',
       type: 'string',
@@ -428,38 +402,12 @@ export const resident = defineType({
       fieldset: 'audioExtras',
     }),
     defineField({
-      name: 'shareText',
-      title: 'Share Text',
-      type: 'internationalizedArrayString',
-      group: 'sales',
-    }),
-    defineField({
-      name: 'etsyMug',
-      title: 'Etsy Mug',
-      type: 'array',
-      of: [{type: 'block'}],
-      group: 'sales',
-    }),
-    defineField({
-      name: 'etsyTee',
-      title: 'Etsy Tee',
-      type: 'array',
-      of: [{type: 'block'}],
-      group: 'sales',
-    }),
-    defineField({
-      name: 'etsyHoodie',
-      title: 'Etsy Hoodie',
-      type: 'array',
-      of: [{type: 'block'}],
-      group: 'sales',
-    }),
-    defineField({
-      name: 'pinterestCharacter',
-      title: 'Pinterest Character',
-      type: 'array',
-      of: [{type: 'block'}],
-      group: 'sales',
+      name: 'audioSample',
+      title: 'Audio Sample',
+      type: 'file',
+      options: {accept: '.mp3'},
+      group: 'audio',
+      fieldset: 'audioExtras',
     }),
     slotsField,
   ],
