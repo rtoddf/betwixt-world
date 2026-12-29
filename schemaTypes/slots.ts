@@ -94,6 +94,37 @@ export const slotsField = defineField({
             },
             {
               type: 'object',
+              name: 'brainSnackMenu',
+              title: 'Brain Snack Menu',
+              preview: {
+                select: {title: 'headline'},
+                prepare({title}) {
+                  return {title: title || 'Brain Snack Menu'}
+                },
+              },
+              fields: [
+                defineField({
+                  name: 'headline',
+                  title: 'Headline',
+                  type: 'string',
+                }),
+                defineField({
+                  name: 'signComment',
+                  title: 'Sign Comment',
+                  description: 'Plays when someone clicks the top plank',
+                  type: 'file',
+                  options: {accept: '.mp3'},
+                }),
+                defineField({
+                  name: 'signCommentCaptions',
+                  title: 'Sign Comment Captions',
+                  type: 'file',
+                  options: {accept: '.vtt'},
+                }),
+              ],
+            },
+            {
+              type: 'object',
               name: 'popQuiz',
               title: 'Pop Quiz - Brain Snacks',
               preview: {
