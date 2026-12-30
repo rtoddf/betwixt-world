@@ -333,6 +333,12 @@ export const slotsField = defineField({
                   initialValue: 'Come meet the newest neighbor.',
                 }),
                 defineField({
+                  name: 'handoffFeature',
+                  title: 'Handoff feature line',
+                  type: 'string',
+                  initialValue: 'And there’s something new in town.',
+                }),
+                defineField({
                   name: 'skin',
                   title: 'Skin',
                   type: 'string',

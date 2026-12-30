@@ -39,8 +39,11 @@ have kids who personify them.
 
 ## Claude Behavior Rules
 
-- For lint rules: talk Todd through how to do them himself. Do NOT write them for him.
-- Do NOT edit source files. Explain what to change and let Todd make the edit.
+- Claude can write and edit code when Todd asks. Don't start without a clear task.
+- Schema fields, boilerplate and refactors: Claude builds, then explains what changed and why.
+- Things Todd is learning (SQL, Canvas, WebGL/shaders): explain, and let Todd type it.
+- Todd can change the split for any task by saying so.
+- Tickets: write the text in chat. Never create or edit them in Jira.
 
 ## Key Rules
 
