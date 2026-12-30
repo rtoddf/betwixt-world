@@ -33,6 +33,37 @@ export const page = defineType({
       title: 'Meta Description',
       type: 'string',
     }),
+    defineField({
+      name: 'banner',
+      title: 'Banner',
+      type: 'object',
+      fields: [
+        defineField({name: 'alt', title: 'Alt Text', type: 'string'}),
+        defineField({
+          name: 'layers',
+          title: 'Layers',
+          type: 'array',
+          description: 'One SVG for now.',
+          validation: (Rule) => Rule.max(1),
+          of: [
+            {
+              type: 'object',
+              name: 'layer',
+              fields: [
+                defineField({
+                  name: 'image',
+                  title: 'SVG',
+                  type: 'image',
+                  options: {accept: '.svg'},
+                  // validation: (Rule) => Rule.required(),
+                }),
+              ],
+              preview: {select: {media: 'image'}},
+            },
+          ],
+        }),
+      ],
+    }),
     slotsField,
   ],
 })
