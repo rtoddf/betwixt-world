@@ -18,6 +18,7 @@ export const resident = defineType({
     {name: 'brainSnacks', title: 'Brain Snacks', options: {collapsible: true, collapsed: true}},
     {name: 'hero', title: 'Hero', options: {collapsible: true, collapsed: true}},
     {name: 'audioExtras', title: 'Resident Extras', options: {collapsible: true, collapsed: true}},
+    {name: 'nameExtras', title: 'Name Extras', options: {collapsible: true, collapsed: true}},
   ],
   fields: [
     defineField({
@@ -64,6 +65,24 @@ export const resident = defineType({
       hidden: ({document}) =>
         document?.residentType != 'sidekick' && document?.residentType != 'visitor',
       group: 'content',
+    }),
+    defineField({
+      name: 'fullName',
+      title: 'Full Name',
+      type: 'string',
+      description:
+        'Optional. The long version, like Brotha Beaumont & Sistah Saffron. Leave blank to use Name.',
+      group: 'content',
+      fieldset: 'nameExtras',
+    }),
+    defineField({
+      name: 'isPair',
+      title: 'Two characters?',
+      type: 'boolean',
+      description: 'Turn on for pairs like Brotha & Sistah. Changes "Who is" to "Who are".',
+      initialValue: false,
+      group: 'content',
+      fieldset: 'nameExtras',
     }),
     defineField({
       name: 'pronunciation',
