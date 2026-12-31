@@ -43,6 +43,7 @@ export const heroFeature = defineType({
       title: 'PNG Image',
       type: 'image',
       options: {
+        accept: '.png',
         hotspot: true,
       },
       description: 'Do the hotspot and crop',
@@ -57,6 +58,19 @@ export const heroFeature = defineType({
       title: 'Hero Position',
       type: 'number',
       description: 'Slot on the homepage hero; empty = default',
+    }),
+    defineField({
+      name: 'voiceFileHero',
+      title: 'File for Hero',
+      type: 'file',
+      options: {accept: '.mp3'},
+      description: 'No file = no Say hi badge on this card',
+    }),
+    defineField({
+      name: 'voiceFileHeroCaptions',
+      title: 'Hero Audio Captions',
+      type: 'file',
+      options: {accept: '.vtt'},
     }),
   ],
   preview: {
