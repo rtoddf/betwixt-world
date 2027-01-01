@@ -7,6 +7,7 @@ import {snackArt} from './snackArt'
 import {brainSnack} from './brainSnack'
 import {snackSubject} from './snackSubject'
 import {popQuiz} from './popQuiz'
+import {scoreReaction} from './scoreReaction'
 import {neighborhood} from './hoods'
 import {resident} from './residents'
 import {page} from './page'
@@ -27,6 +28,7 @@ export const schemaTypes = [
   snackSubject,
   brainSnack,
   popQuiz,
+  scoreReaction,
   neighborhood,
   resident,
   club,

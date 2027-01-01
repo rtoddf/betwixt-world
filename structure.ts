@@ -283,7 +283,17 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
                         ),
                     ])
                 }),
-              S.documentTypeListItem('popQuiz').title('Pop Quizzes'),
+              S.listItem()
+                .title('Pop Quizzes')
+                .id('popQuizzes')
+                .child(
+                  S.list()
+                    .title('Pop Quizzes')
+                    .items([
+                      S.documentTypeListItem('popQuiz').title('Quizzes'),
+                      S.documentTypeListItem('scoreReaction').title('Score Reactions'),
+                    ]),
+                ),
               S.documentTypeListItem('heroFeature').title('Hero Features'),
             ]),
         ),
@@ -365,6 +375,7 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
           item.getId() !== 'snackSubject' &&
           item.getId() !== 'snackArt' &&
           item.getId() !== 'popQuiz' &&
+          item.getId() !== 'scoreReaction' &&
           item.getId() !== 'heroFeature' &&
           item.getId() !== 'brainSnack',
       ),
